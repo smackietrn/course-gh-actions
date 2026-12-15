@@ -17,7 +17,7 @@ jobs:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           script: |
             const issue_number = context.issue.number || 2;
-            console.log(`Issue number: ${issue_number}`);
+            console.log(`issue number: ${issue_number}`);
 
             const owner = context.repo.owner;
             const epo = context.repo.repo;
@@ -26,13 +26,15 @@ jobs:
             const issue = await github.rest.issues.get({
               repo, owner, issue_number
             });
-            console.log(`Issue: ${issue}`);
+            console.log(`issue: ${issue}`);
 
             // create comment thanking contributor
             const comment = await github.rest.issues.createComment({
               repo, owner, issue_number,
-              body: `Thanks for your contribution.`
+              body: "Thanks for your contribution!"
             });
+            console.log(`comment id: ${comment.data.id}`);
+            console.log(comment.data);
 
             // auto label
             github.rest.issues.addLabels({
