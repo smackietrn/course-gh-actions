@@ -1,0 +1,46 @@
+name: thanks
+
+on:
+  issues:
+    types: opened
+  workflow_dispatch: #manual trigger
+
+jobs:
+  thanks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        id: issue_script
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          script: |
+            const issue_number = context.issue.number || 1;
+            console.log(`Issue number: ${issue_number}`);
+
+            const owner = context.repo.owner;
+            const epo = context.repo.repo;
+
+            // lookup issue info
+            const issue = await github.rest.issues.get({
+              repo, owner, issue_number
+            });
+            console.log(`Issue: ${issue}`);
+
+            // create comment thanking contributor
+            const comment = await github.rest.issues.createComment({
+              repo, owner, issue_number,
+              body: `Thanks for your contribution.`
+            });
+
+            // auto label
+            github.rest.issues.addLabels({
+              repo, owner, issue_number,
+              labels: ['todo-review']
+            });
+
+            // make comment id available to subsequent steps
+            return comment.data.id;
+
+      - run: echo 'Comment ID: ${{ steps.issue_script.outputs.result }}''
+
+
