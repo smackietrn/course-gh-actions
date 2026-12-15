@@ -41,6 +41,6 @@ jobs:
             // make comment id available to subsequent steps
             return comment.data.id;
 
-      - run: echo 'Comment ID: ${{ steps.issue_script.outputs.result }}''
+      - run: 'echo "Comment ID: ${{ steps.issue_script.outputs.result }}"'
 
 
