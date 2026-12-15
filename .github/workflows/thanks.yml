@@ -14,7 +14,7 @@ jobs:
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           script: |
-            const issue_number = context.issue.number || 1;
+            const issue_number = context.issue.number || 2;
             console.log(`Issue number: ${issue_number}`);
 
             const owner = context.repo.owner;
