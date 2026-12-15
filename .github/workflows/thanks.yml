@@ -8,6 +8,8 @@ on:
 jobs:
   thanks:
     runs-on: ubuntu-latest
+    permissions:
+      issues: write
     steps:
       - uses: actions/checkout@v4
         id: issue_script
