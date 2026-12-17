@@ -9,7 +9,7 @@ permissions:
   
 jobs:
   chat:
-    runs_on: ubuntu-latest
+    runs-on: ubuntu-latest
     steps:
       - uses: ca-dp/code-butlet@v1
         with:
