@@ -6,16 +6,18 @@ on:
   pull_request:
 
 jobs:
- format-check:
-   runs-on: ubuntu-latest
-   permissions:
-     contents: write
-   steps:
-     - name: Checkout Repository
-       uses: actions/checkout@v4
-     - name: Install Terraform CLI
-       uses: hashicorp/setup-terraform@v1
+  format-check:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+      - name: Install Terraform CLI
+        uses: hashicorp/setup-terraform@v1
      #- name: run terraform fmt
      #  uses: dflook/terraform-fmt@v2
-     - name: Check Terraform Formatting
-       run: terraform fmt -diff -recursive
+      - name: Check Terraform Formatting
+        run: terraform fmt -diff -recursive
