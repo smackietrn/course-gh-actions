@@ -11,7 +11,7 @@ jobs:
   chat:
     runs-on: ubuntu-latest
     steps:
-      - uses: ca-dp/code-butlet@v1
+      - uses: ca-dp/code-butler@v1
         with:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
