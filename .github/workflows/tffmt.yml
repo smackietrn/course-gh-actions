@@ -1,8 +1,10 @@
 name: Terraform Format Check
 on:
- pull_request:
-   branches:
-     - main 
+  push:
+    branches:
+      - main
+  pull_request:
+
 jobs:
  format-check:
    runs-on: ubuntu-latest
