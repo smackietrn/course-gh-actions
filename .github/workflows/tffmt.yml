@@ -1,0 +1,13 @@
+name: Terraform Format Check
+on:
+ pull_request:
+jobs:
+ format-check:
+   runs-on: ubuntu-latest
+   steps:
+     - name: Checkout Repository
+       uses: actions/checkout@v4
+     - name: Install Terraform CLI
+       uses: hashicorp/setup-terraform@v1
+     - name: Check Terraform Formatting
+       run: terraform fmt -check -recursive
