@@ -1,0 +1,30 @@
+name: Lint Terraform Code
+on:
+ push:
+   branches:
+     - main
+ pull_request:
+jobs:
+ tflint:
+   runs-on: ubuntu-latest
+   steps:
+     # Step 1: Checkout the repository
+     - name: Checkout source code
+       uses: actions/checkout@v4
+     # Step 2: Cache TFLint plugins (optional)
+     - name: Cache plugin directory
+       uses: actions/cache@v4
+       with:
+         path: ~/.tflint.d/plugins
+         key: ${{ runner.os }}-tflint-${{ hashFiles('.tflint.hcl') }}
+     # Step 3: Setup TFLint
+     - name: Setup TFLint
+       uses: terraform-linters/setup-tflint@v4
+       with:
+         tflint_version: latest
+     # Step 4: Initialize TFLint
+     - name: Initialize TFLint
+       run: tflint --init
+     # Step 5: Run TFLint
+     - name: Run TFLint
+       run: tflint -f compact
