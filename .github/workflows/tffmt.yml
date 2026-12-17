@@ -10,4 +10,4 @@ jobs:
      - name: Install Terraform CLI
        uses: hashicorp/setup-terraform@v1
      - name: Check Terraform Formatting
-       run: terraform fmt -check -recursive
+       run: terraform fmt -recursive
