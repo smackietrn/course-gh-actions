@@ -1,1 +1,1 @@
-[![upper-cross](https://github.com/g0t4/course-gh-actions/actions/workflows/upper-cross.yml/badge.svg)](https://github.com/g0t4/course-gh-actions/actions/workflows/upper-cross.yml)
+[![upper-cross](https://github.com/smackietrn/course-gh-actions/actions/workflows/upper-cross.yml/badge.svg)](https://github.com/smackietrn/course-gh-actions/actions/workflows/upper-cross.yml)
